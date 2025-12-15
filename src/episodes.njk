@@ -1,0 +1,40 @@
+---
+pagination:
+  data: podcast.episodes
+  size: 1
+  alias: episode
+permalink: "/episodes/{{ episode.slug }}/"
+layout: layout.njk
+---
+
+<article class="episode-detail">
+  <div class="episode-header">
+    <a href="/" class="back-link">← Back to all episodes</a>
+    <h1>{{ episode.title }}</h1>
+    <div class="episode-meta">
+      <span class="episode-date">{{ episode.pubDate | readableDate }}</span>
+      {% if episode.duration %}
+      <span class="episode-duration">Duration: {{ episode.duration }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if episode.audioUrl %}
+  <div class="audio-player">
+    <audio controls preload="metadata">
+      <source src="{{ episode.audioUrl }}" type="{{ episode.audioType }}">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+  {% endif %}
+
+  {% if episode.image %}
+  <div class="episode-image">
+    <img src="{{ episode.image }}" alt="{{ episode.title }}">
+  </div>
+  {% endif %}
+
+  <div class="episode-description">
+    {{ episode.description | safe }}
+  </div>
+</article>

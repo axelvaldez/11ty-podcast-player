@@ -1,0 +1,22 @@
+{
+  "subscribe": "Abonnieren",
+  "applePodcasts": "Apple Podcasts",
+  "spotify": "Spotify",
+  "googlePodcasts": "Google Podcasts",
+  "overcast": "Overcast",
+  "pocketCasts": "Pocket Casts",
+  "rssFeed": "RSS-Feed",
+  "allEpisodes": "Alle Episoden",
+  "episodes": "Episoden",
+  "selectEpisode": "Wählen Sie eine Episode aus, um Details anzuzeigen",
+  "nowPlaying": "Jetzt Läuft",
+  "playEpisode": "Episode Abspielen",
+  "description": "Beschreibung",
+  "duration": "Dauer",
+  "previous": "Zurück",
+  "next": "Weiter",
+  "rewind15": "15 Sekunden zurückspulen",
+  "forward30": "30 Sekunden vorspulen",
+  "noEpisodes": "Keine Episoden verfügbar. Bitte konfigurieren Sie die RSS-Feed-URL in",
+  "by": "Von"
+}

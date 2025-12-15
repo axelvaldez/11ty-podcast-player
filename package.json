@@ -1,0 +1,20 @@
+{
+  "name": "podcast-website",
+  "version": "1.0.0",
+  "description": "11ty podcast website that generates pages from RSS feed",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "start": "eleventy --serve"
+  },
+  "keywords": ["eleventy", "podcast", "rss"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7",
+    "xml2js": "^0.6.2"
+  }
+}

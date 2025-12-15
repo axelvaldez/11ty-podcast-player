@@ -1,0 +1,72 @@
+---
+layout: layout.njk
+title: Home
+---
+
+<div class="episodes-header">
+  <h2>{{ podcast.translations.allEpisodes }}</h2>
+</div>
+
+{% if podcast.episodes.length > 0 %}
+<div class="episodes-table" id="episodesTable">
+  {% for episode in podcast.episodes %}
+  <div class="episode-row" 
+       data-episode-index="{{ loop.index0 }}"
+       data-episode-title="{{ episode.title | escape }}"
+       data-episode-audio="{{ episode.audioUrl }}"
+       data-episode-image="{{ episode.image }}"
+       data-episode-date="{{ episode.pubDate | readableDate }}"
+       data-episode-duration="{{ episode.duration }}"
+       data-episode-description="{{ episode.description | striptags | escape }}">
+    <div class="episode-row-number">{{ loop.index }}</div>
+    <div class="episode-row-artwork">
+      <img src="{{ episode.image }}" alt="{{ episode.title }}" loading="lazy">
+    </div>
+    <div class="episode-row-info">
+      <div class="episode-row-title">{{ episode.title }}</div>
+      <div class="episode-row-date">{{ episode.pubDate | readableDate }}</div>
+    </div>
+    <div class="episode-row-duration">{{ episode.duration }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="pagination" id="pagination"></div>
+
+{% else %}
+<div class="no-episodes">
+  <p>{{ podcast.translations.noEpisodes }} <code>_data/podcast.js</code></p>
+</div>
+{% endif %}
+
+<script>
+// Store all episodes data and translations for JavaScript
+window.podcastData = {
+  show: {
+    title: "{{ podcast.show.title | escape }}",
+    author: "{{ podcast.show.author | escape }}",
+    image: "{{ podcast.show.image }}"
+  },
+  episodes: [
+    {% for episode in podcast.episodes %}
+    {
+      title: {{ episode.title | dump | safe }},
+      audioUrl: "{{ episode.audioUrl }}",
+      image: "{{ episode.image }}",
+      date: "{{ episode.pubDate | readableDate }}",
+      duration: "{{ episode.duration }}",
+      description: {{ episode.description | striptags | dump | safe }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  translations: {
+    episodes: "{{ podcast.translations.episodes }}",
+    nowPlaying: "{{ podcast.translations.nowPlaying }}",
+    playEpisode: "{{ podcast.translations.playEpisode }}",
+    description: "{{ podcast.translations.description }}",
+    duration: "{{ podcast.translations.duration }}",
+    previous: "{{ podcast.translations.previous }}",
+    next: "{{ podcast.translations.next }}"
+  }
+};
+</script>
