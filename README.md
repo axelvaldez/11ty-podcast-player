@@ -1,19 +1,19 @@
 # Podcast Web App with 11ty
 
-A Spotify-inspired podcast web application built with 11ty (Eleventy) that fetches your podcast RSS feed and generates a modern, interactive single-page web app with persistent audio playback and multi-language support.
+An 11ty-based web podcast player that fetches your podcast RSS feed and generates a modern, interactive single-page web app with persistent audio playback and multi-language support.
 
 ## Features
 
-- 🎵 **Spotify-like Interface** - Three-column layout with sidebars and persistent bottom player
+- 🎵 **Modern Web Player Interface** - Three-column layout with sidebars and persistent bottom player
 - 🎙️ **Automatic RSS Feed Parsing** - Fetches and displays all episodes from your podcast RSS feed
 - 🎧 **Persistent Audio Player** - Play episodes with controls that stay visible while browsing
 - ⏪ **Skip Controls** - Rewind 15s and forward 30s buttons for easy navigation
 - 📱 **Responsive Design** - Works beautifully on desktop, tablet, and mobile
 - 🌍 **Multi-language Support** - Built-in translations for EN, ES, FR, IT, PT, and DE
-- 🔗 **Subscription Links** - Quick links to Apple Podcasts, Spotify, Google Podcasts, and more
+- 🔗 **Subscription Links** - Quick links to Apple Podcasts, Google Podcasts, and more
 - 📄 **Episode Pagination** - Browse episodes 20 at a time with smooth navigation
 - ⚡ **Fast Static Site** - Generated as static HTML for blazing-fast performance
-- 🎨 **Dark Theme** - Modern flat design with Spotify-inspired colors
+- 🎨 **Dark Theme** - Modern flat design with a clean, professional look
 
 ---
 
@@ -46,7 +46,6 @@ const config = {
   
   subscriptionLinks: {
     applePodcasts: 'YOUR_APPLE_PODCASTS_URL',     // Optional
-    spotify: 'YOUR_SPOTIFY_URL',                  // Optional
     googlePodcasts: 'YOUR_GOOGLE_PODCASTS_URL',   // Optional
     overcast: 'YOUR_OVERCAST_URL',                // Optional
     pocketCasts: 'YOUR_POCKET_CASTS_URL'          // Optional
@@ -113,7 +112,6 @@ const config = {
   // Subscription links (leave empty to hide)
   subscriptionLinks: {
     applePodcasts: '',
-    spotify: '',
     googlePodcasts: '',
     overcast: '',
     pocketCasts: ''
@@ -159,7 +157,7 @@ The static site will be generated in the `_site/` directory, ready to deploy.
 ├── _includes/
 │   └── layout.njk              # Base HTML layout with player
 ├── css/
-│   └── style.css               # Spotify-inspired dark theme
+│   └── style.css               # Modern dark theme
 ├── js/
 │   └── app.js                  # Player controls & interactivity
 ├── src/
@@ -179,7 +177,7 @@ The site is built as a single-page application (SPA) using static HTML:
 
 1. **RSS Fetching** - `_data/podcastFetcher.js` fetches and parses your podcast RSS feed at build time
 2. **Configuration** - `_data/podcast.js` provides settings and loads appropriate translations
-3. **Layout** - `_includes/layout.njk` creates the Spotify-style three-column layout:
+3. **Layout** - `_includes/layout.njk` creates a modern three-column layout:
    - **Left sidebar:** Show artwork, info, and subscription links
    - **Main area:** Paginated episode list (20 per page)
    - **Right sidebar:** Episode details (shows when episode selected)
@@ -218,7 +216,7 @@ Update the subscription links in `_data/podcast.js` with your podcast URLs:
 ```javascript
 subscriptionLinks: {
   applePodcasts: 'https://podcasts.apple.com/podcast/id123456789',
-  spotify: 'https://open.spotify.com/show/...',
+  googlePodcasts: 'https://podcasts.google.com/feed/...',
   // ... etc
 }
 ```
@@ -227,7 +225,7 @@ subscriptionLinks: {
 Edit `css/style.css` to change colors, fonts, or layout:
 - **Primary background:** `#000`
 - **Secondary background:** `#121212`
-- **Accent color:** `#1db954` (Spotify green)
+- **Accent color:** `#1db954` (green)
 - **Borders:** `#282828`
 
 ### Modify Player Controls
